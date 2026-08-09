@@ -150,3 +150,127 @@ kbd {
 #restart-btn:hover {
   background: #9bbdff;
 }
+
+/* ---- Start screen ---- */
+#start-title {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: 6px;
+  color: #7aa2f7;
+}
+
+/* ---- High scores ---- */
+.highscores {
+  width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.highscore-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.highscore-row {
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  gap: 8px;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 13px;
+}
+
+.highscore-row.highlight {
+  background: rgba(122, 162, 247, 0.18);
+  color: #7aa2f7;
+  font-weight: 700;
+}
+
+.hs-rank {
+  color: #555570;
+}
+
+.hs-name {
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hs-score {
+  text-align: right;
+  color: #7aa2f7;
+}
+
+.highscore-row.highlight .hs-score {
+  color: inherit;
+}
+
+.highscore-summary {
+  font-size: 11px;
+  color: #888;
+  text-align: center;
+}
+
+/* ---- Name entry / score buttons ---- */
+.name-entry-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+#player-name {
+  background: #1a1a25;
+  border: 1px solid #3a3a5a;
+  border-radius: 6px;
+  padding: 8px 10px;
+  color: #e0e0e0;
+  font-size: 14px;
+  width: 130px;
+}
+
+#player-name:focus {
+  outline: none;
+  border-color: #7aa2f7;
+}
+
+#save-score-btn,
+#reset-scores-btn,
+#start-btn {
+  background: #7aa2f7;
+  color: #0f0f17;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 20px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  transition: background 0.15s;
+}
+
+#save-score-btn:hover,
+#reset-scores-btn:hover,
+#start-btn:hover {
+  background: #9bbdff;
+}
+
+#save-score-btn:disabled {
+  background: #3a3a5a;
+  color: #888;
+  cursor: not-allowed;
+}
+
+#reset-scores-btn {
+  background: #e57373;
+  color: #1a1a25;
+}
+
+#reset-scores-btn:hover {
+  background: #ef9a9a;
+}
