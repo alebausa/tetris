@@ -1,0 +1,36 @@
+name: Claude Issue Triage
+
+on:
+  issues:
+    types: [opened]
+
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+      id-token: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Triage issue with Claude
+        id: claude-triage
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          claude_args: '--allowed-tools "Bash(gh issue edit:*),Bash(gh label list:*),Bash(gh issue view:*)"'
+          prompt: |
+            You are triaging GitHub issue #${{ github.event.issue.number }} in ${{ github.repository }}.
+
+            1. Run `gh issue view ${{ github.event.issue.number }} --json title,body` to read the current issue.
+            2. Run `gh label list` to see the labels available in this repo. Only ever use labels from that list — never invent new ones.
+            3. Decide which existing labels apply (e.g. bug, enhancement, documentation, question, duplicate, invalid, good first issue, help wanted). Apply zero or more as appropriate; do not force a label if none fit.
+            4. Reformat the issue body for clarity: keep the reporter's original meaning and all factual content, but clean up structure using clear Markdown (headings like "Steps to Reproduce", "Expected", "Actual" for bug reports, or "Description"/"Motivation" for features, as fits the content). Fix obvious typos. Do not fabricate information the reporter didn't provide — if a section is missing (e.g. no repro steps), just omit that heading rather than inventing content.
+            5. Apply the labels and update the issue body using `gh issue edit ${{ github.event.issue.number }} --add-label "..." --body "..."` (combine into as few edit calls as possible).
+
+            Do not add comments to the issue. Do not close or reassign it. Only edit labels and body.
