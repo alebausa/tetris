@@ -26,6 +26,24 @@ const PIECES = [
   [[0,0,7],[7,7,7],[0,0,0]],                  // L
 ];
 
+const PASTEL_COLORS = [
+  null,
+  '#b8ecf1', // I - cyan
+  '#fff2c2', // O - yellow
+  '#e6c6ee', // T - purple
+  '#c9ecc9', // S - green
+  '#f5c6c6', // Z - red
+  '#c8cdec', // J - indigo
+  '#fcdbb8', // L - orange
+];
+
+const THEMES = {
+  retro: { glow: false, rounded: false, pixelPattern: false, colors: COLORS },
+  neon: { glow: true, rounded: false, pixelPattern: false, colors: COLORS },
+  pastel: { glow: false, rounded: true, pixelPattern: false, colors: PASTEL_COLORS },
+  pixel: { glow: false, rounded: false, pixelPattern: true, colors: COLORS },
+};
+
 const LINE_SCORES = [0, 100, 300, 500, 800];
 
 const canvas = document.getElementById('board');
@@ -39,8 +57,10 @@ const overlay = document.getElementById('overlay');
 const overlayTitle = document.getElementById('overlay-title');
 const overlayScore = document.getElementById('overlay-score');
 const restartBtn = document.getElementById('restart-btn');
+const themeSelect = document.getElementById('theme-select');
 
 let board, current, next, score, lines, level, paused, gameOver, lastTime, dropAccum, dropInterval, animId;
+let currentTheme = localStorage.getItem('tetris-theme') || 'retro';
 
 function createBoard() {
   return Array.from({ length: ROWS }, () => new Array(COLS).fill(0));
@@ -158,13 +178,63 @@ function updateHUD() {
 
 function drawBlock(context, x, y, colorIndex, size, alpha) {
   if (!colorIndex) return;
-  const color = COLORS[colorIndex];
+  const theme = THEMES[currentTheme] || THEMES.retro;
+  const color = theme.colors[colorIndex];
+  const bx = x * size + 1;
+  const by = y * size + 1;
+  const bs = size - 2;
+
   context.globalAlpha = alpha ?? 1;
   context.fillStyle = color;
-  context.fillRect(x * size + 1, y * size + 1, size - 2, size - 2);
+
+  if (theme.glow) {
+    context.shadowBlur = 15;
+    context.shadowColor = color;
+  }
+
+  let roundedPath = null;
+  if (theme.rounded) {
+    const radius = Math.min(6, bs / 4);
+    roundedPath = new Path2D();
+    if (roundedPath.roundRect) {
+      roundedPath.roundRect(bx, by, bs, bs, radius);
+    } else {
+      roundedPath.moveTo(bx + radius, by);
+      roundedPath.arcTo(bx + bs, by, bx + bs, by + bs, radius);
+      roundedPath.arcTo(bx + bs, by + bs, bx, by + bs, radius);
+      roundedPath.arcTo(bx, by + bs, bx, by, radius);
+      roundedPath.arcTo(bx, by, bx + bs, by, radius);
+      roundedPath.closePath();
+    }
+    context.fill(roundedPath);
+  } else {
+    context.fillRect(bx, by, bs, bs);
+  }
+
+  if (theme.glow) {
+    context.shadowBlur = 0;
+  }
+
+  if (roundedPath) context.save();
+  if (roundedPath) context.clip(roundedPath);
+
+  if (theme.pixelPattern) {
+    context.fillStyle = 'rgba(0,0,0,0.18)';
+    const step = bs / 4;
+    for (let py = 0; py < 4; py++) {
+      for (let px = 0; px < 4; px++) {
+        if ((px + py) % 2 === 0) {
+          context.fillRect(bx + px * step, by + py * step, step, step);
+        }
+      }
+    }
+  }
+
   // highlight
   context.fillStyle = 'rgba(255,255,255,0.12)';
-  context.fillRect(x * size + 1, y * size + 1, size - 2, 4);
+  context.fillRect(bx, by, bs, 4);
+
+  if (roundedPath) context.restore();
   context.globalAlpha = 1;
 }
 
@@ -300,5 +370,17 @@ document.addEventListener('keydown', e => {
 });
 
 restartBtn.addEventListener('click', init);
+
+if (themeSelect) {
+  themeSelect.value = currentTheme;
+  themeSelect.addEventListener('change', () => {
+    currentTheme = themeSelect.value;
+    localStorage.setItem('tetris-theme', currentTheme);
+    document.body.dataset.theme = currentTheme;
+    draw();
+    if (next) drawNext();
+  });
+}
+document.body.dataset.theme = currentTheme;
 
 init();
