@@ -47,7 +47,21 @@
       <div class="overlay-box">
         <p id="overlay-title">GAME OVER</p>
         <p id="overlay-score"></p>
+        <div class="name-entry-row">
+          <input type="text" id="player-name" maxlength="10" placeholder="Tu nombre" />
+          <button id="save-score-btn">Guardar</button>
+        </div>
+        <div id="gameover-highscores" class="highscores"></div>
+        <button id="reset-scores-btn">Borrar records</button>
         <button id="restart-btn">Reiniciar</button>
+      </div>
+    </div>
+
+    <div id="start-screen" class="overlay">
+      <div class="overlay-box">
+        <p id="start-title">TETRIS</p>
+        <div id="start-highscores" class="highscores"></div>
+        <button id="start-btn">Jugar</button>
       </div>
     </div>
   </div>
