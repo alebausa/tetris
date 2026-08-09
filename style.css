@@ -33,6 +33,31 @@ body {
   box-shadow: 0 0 40px rgba(0, 0, 0, 0.6);
 }
 
+/* ---- Temas ---- */
+body[data-theme="neon"] #board {
+  background: #000;
+  box-shadow: 0 0 40px rgba(0, 255, 255, 0.15);
+}
+
+body[data-theme="pastel"] #board {
+  background: #f5f0ff;
+}
+
+#theme-select {
+  background: #22223a;
+  color: #aaa;
+  border: 1px solid #3a3a5a;
+  border-radius: 3px;
+  padding: 6px 8px;
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+#theme-select:hover {
+  color: #e0e0e0;
+}
+
 /* ---- Panel lateral ---- */
 .panel {
   width: 160px;
