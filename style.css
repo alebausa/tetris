@@ -108,8 +108,8 @@ kbd {
   border-radius: 4px;
 }
 
-.overlay.hidden {
-  display: none;
+.hidden {
+  display: none !important;
 }
 
 .overlay-box {
@@ -199,6 +199,28 @@ kbd {
   background: #9bbdff;
 }
 
+/* ---- Records / Top 5 ---- */
+#start-title {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: 6px;
+  color: #7aa2f7;
+}
+
+.overlay-substats {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 12px;
+  color: #888;
+}
+
+.records-box {
+  width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+}
+
 .level-select-row {
   display: flex;
   flex-direction: column;
@@ -242,4 +264,112 @@ kbd {
   display: flex;
   align-items: center;
   gap: 6px;
+}
+
+.records-list {
+  list-style: none;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 13px;
+}
+
+.records-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  color: #ccc;
+}
+
+.records-list li .rank {
+  color: #555570;
+  width: 18px;
+}
+
+.records-list li .rname {
+  flex: 1;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.records-list li.highlight {
+  background: rgba(122, 162, 247, 0.18);
+  color: #7aa2f7;
+  font-weight: 700;
+}
+
+.records-list li.empty {
+  color: #555570;
+  justify-content: center;
+}
+
+.best-stats {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 11px;
+  color: #888;
+  text-align: center;
+}
+
+.new-record-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  width: 220px;
+}
+
+.new-record-form label {
+  font-size: 12px;
+  color: #ffd54f;
+  text-align: center;
+}
+
+.new-record-form.hidden {
+  display: none;
+}
+
+#player-name-input {
+  width: 100%;
+  background: #1a1a25;
+  border: 1px solid #3a3a5a;
+  border-radius: 6px;
+  padding: 8px 10px;
+  color: #e0e0e0;
+  font-family: inherit;
+  font-size: 14px;
+  text-align: center;
+}
+
+#save-record-btn {
+  background: #ffd54f;
+  color: #0f0f17;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 24px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.reset-records-btn {
+  margin-top: 4px;
+  background: transparent;
+  color: #666;
+  border: 1px solid #3a3a5a;
+  border-radius: 6px;
+  padding: 6px 16px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.reset-records-btn:hover {
+  color: #e57373;
+  border-color: #e57373;
 }
